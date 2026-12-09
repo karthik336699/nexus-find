@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm --filter @nexus-find/web build",
-  "outputDirectory": "apps/web/dist",
+  "buildCommand": "pnpm --filter @nexus-find/web build && rm -rf dist && mkdir -p dist && cp -R apps/web/dist/. dist/",
+  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

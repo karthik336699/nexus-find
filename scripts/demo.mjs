@@ -1,0 +1,10 @@
+import {spawn} from 'node:child_process';
+import {mkdirSync,openSync} from 'node:fs';
+import {resolve} from 'node:path';
+const root=resolve(process.cwd());mkdirSync(resolve(root,'.logs'),{recursive:true});
+const log=(name)=>openSync(resolve(root,'.logs',`${name}.log`),'a');
+const ai=spawn(resolve(root,'apps/ai-service/.venv/bin/python'),['-m','uvicorn','app.main:app','--host','0.0.0.0','--port','8000'],{cwd:resolve(root,'apps/ai-service'),stdio:['ignore',log('ai'),log('ai')]});
+const api=spawn(resolve(root,'apps/api/node_modules/.bin/tsx'),['src/start.ts'],{cwd:resolve(root,'apps/api'),stdio:['ignore',log('api'),log('api')]});
+const web=spawn(resolve(root,'apps/web/node_modules/.bin/vite'),['--host','0.0.0.0','--port','5173','--strictPort'],{cwd:resolve(root,'apps/web'),stdio:['ignore',log('web'),log('web')]});
+const shutdown=()=>{for(const p of [ai,api,web])p.kill('SIGTERM');process.exit()};process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);
+console.log('NEXUS FIND demo starting...');console.log('Web: http://localhost:5173');console.log('API: http://localhost:4000');console.log('AI:  http://localhost:8000/docs');console.log('Demo mode: local_dev_fallback');

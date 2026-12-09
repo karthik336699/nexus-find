@@ -1,0 +1,1 @@
+{"name":"@nexus-find/shared-types","version":"0.1.0","main":"src/index.ts","types":"src/index.ts","scripts":{"build":"tsc","typecheck":"tsc --noEmit","lint":"tsc --noEmit","test":"echo shared-types-ok"},"devDependencies":{"typescript":"^5.7.2"}}

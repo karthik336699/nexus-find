@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build and test output
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+
+# Local environment and logs
+.env
+.env.local
+.env.*.local
+*.log
+.logs/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+
+*.tsbuildinfo

@@ -1,0 +1,13 @@
+{
+  "name": "nexus-find",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "seed": "pnpm --filter @nexus-find/api seed",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test"
+  }
+}
